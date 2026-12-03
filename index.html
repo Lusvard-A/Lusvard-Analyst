@@ -162,9 +162,7 @@ h2.sec{font-size:clamp(2.1rem,4.2vw,3.1rem);margin-bottom:.5rem}
 .ov{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.78);backdrop-filter:blur(6px);display:grid;place-items:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .25s}
 .ov.on{opacity:1;pointer-events:auto}
 .mod{background:var(--card);border:1px solid var(--line);border-radius:20px;width:min(980px,100%);max-height:92vh;overflow:auto;position:relative;box-shadow:0 28px 70px rgba(0,0,0,.35)}
-.mod .vh{background:#0f172a;border-bottom:1px solid var(--line)}
-.mod .vh video{width:100%;max-height:56vh;object-fit:contain}
-.mh{padding:1.5rem 1.8rem .5rem}
+.mh{padding:1.6rem 1.8rem .6rem}
 .mh-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.8rem}
 .mh .cat{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
 .mh h3{font-size:2rem;margin:.25rem 0}
@@ -175,9 +173,11 @@ h2.sec{font-size:clamp(2.1rem,4.2vw,3.1rem);margin-bottom:.5rem}
 .x:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
 .shots{padding:1.2rem 1.8rem 2rem}
 .shots h4{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 1rem}
-.shots .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:.8rem}
+.shots .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:.85rem}
+.shot-item{display:flex;flex-direction:column;gap:.35rem}
 .shots .sg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:var(--bg2)}
 .shots .sg img:hover{border-color:var(--acc)}
+.shot-name{font-size:.7rem;color:var(--mut);word-break:break-all;line-height:1.25}
 .lb{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .2s}
 .lb.on{opacity:1;pointer-events:auto}
 .lb img{max-width:100%;max-height:90vh;border-radius:12px}
@@ -264,7 +264,7 @@ footer{background:#0f172a;color:#f1f5f9;padding:5rem 0 2.2rem}
     <div class="sec-head">
       <span class="eyebrow">Work Samples &amp; Deal Materials</span>
       <h2 class="sec">Financial Models, Underwriting &amp; Decks</h2>
-      <p class="sub">Interactive walkthroughs and model schedules from my real estate underwriting and financial analysis work. Click any card to inspect screenshots and video.</p>
+      <p class="sub">Real estate underwriting schedules, offering memoranda, valuation charts, and financial analysis visuals using your exact file names. Click any card to inspect all views.</p>
     </div>
 
     <div class="filters" id="filters"></div>
@@ -551,7 +551,6 @@ footer{background:#0f172a;color:#f1f5f9;padding:5rem 0 2.2rem}
 <div class="ov" id="ov">
   <div class="mod" role="dialog" aria-modal="true">
     <button class="x" id="ovx" aria-label="Close">✕</button>
-    <div class="vh" id="vh"></div>
     <div class="mh" id="mh"></div>
     <div class="shots" id="shots"></div>
   </div>
@@ -559,68 +558,87 @@ footer{background:#0f172a;color:#f1f5f9;padding:5rem 0 2.2rem}
 
 <div class="lb" id="lb">
   <button class="x" id="lbx" aria-label="Close">✕</button>
-  <img id="lbimg" src="" alt="Enlarged model or presentation view">
+  <img id="lbimg" src="" alt="Enlarged project view">
 </div>
 
 <script>
 const $$=s=>[...document.querySelectorAll(s)];
 const LIVE_URL="https://lusvard-a.github.io/Lusvard-Real-Estate-Analyst/";
 
+/* All filenames below match your exact list verbatim */
 const PROJECTS=[
   {
-    cat:"Development & Debt",
-    title:"Development Loan & Pro Forma Model",
-    desc:"Executive loan summary, development pro forma, amortization schedule, and rent roll built for real estate financing and underwriting.",
-    cover:"Executive_summary_dev_loan-eresized.jpg",
-    video:"Screen Recording - Oct 22, 2026, 84939 PM.mp4",
+    cat:"Development & Pro Forma",
+    title:"Development Loan, Pro Forma & Unit Mix",
+    desc:"Executive loan summary, development pro forma, amortization schedule, rent roll, and unit mix schedules.",
+    cover:"Executive_summary_dev_loan.png",
     url:LIVE_URL,
     imgs:[
-      "Executive_summary_dev_loan-eresized.jpg",
-      "dev_executive-summary-resized.png",
-      "dev-proforma-resized.png",
+      "Executive_summary_dev_loan.png",
+      "dev_executive-summary.png",
+      "dev-proforma.png",
       "dev-amort-schedule-resized.png",
-      "rent_roll-resized.png"
-    ]
-  },
-  {
-    cat:"Investor & Lender Decks",
-    title:"Investor Summary & Offering Memorandum",
-    desc:"Structured offering memorandum pages, investment highlights, timeline, and investor summary tables prepared for capital raises.",
-    cover:"Investor Summary.png",
-    url:LIVE_URL,
-    imgs:[
-      "Investor Summary.png",
-      "resize-17903317741386442388InvestorSummary.png",
-      "om1st.png",
-      "om1.png",
-      "omcontent.png",
-      "omhighlights.png",
-      "omtimeline.png",
-      "resize-17903714011482938963om1page.png"
-    ]
-  },
-  {
-    cat:"Valuation & DCF",
-    title:"DCF, IRR & Sensitivity Analysis",
-    desc:"Valuation assumptions, rental cash flow modeling, IRR/DCF outputs, and sensitivity tables evaluating return resilience.",
-    cover:"resize-17903730741338067630assumtionsvaluation.png",
-    url:LIVE_URL,
-    imgs:[
-      "resize-17903730741338067630assumtionsvaluation.png",
-      "resize-1790373126727090719dcfirrrental.png",
-      "resize-1790373182952655746dcfsensitivityx.png",
+      "rent_roll.png",
+      "dev-unit-mix.png",
+      "dev-unit-mix - Copy.png",
+      "proforma.png",
+      "resize-1790368090602776281Executivesummarydevloan.png",
       "resize-17903690021995401513proforma.png",
       "resize-1790369073237624717devamortschedule.png"
     ]
   },
   {
-    cat:"Model Walkthroughs",
-    title:"Underwriting & Model Screen Captures",
-    desc:"Detailed schedule views and walkthrough snapshots across pro forma tabs, underwriting assumptions, and deal review screens.",
-    cover:"resize-17903349311975589524Screenshot20260925143347.png",
-    video:"Screen Recording - Oct 22, 2026, 84939 PM.mp4",
+    cat:"Offering Memorandum",
+    title:"Offering Memorandum & Investor Summary",
+    desc:"Offering memorandum pages, investment highlights, timeline, table of contents, and investor summary decks.",
+    cover:"Investor Summary.png",
     url:LIVE_URL,
     imgs:[
+      "Investor Summary.png",
+      "OM_1stpage-list.png",
+      "OM_content.png",
+      "om-1stpage.png",
+      "om1.png",
+      "om1page.png",
+      "om1st.png",
+      "omcontent.png",
+      "omhighlights.png",
+      "omtimeline.png",
+      "proosal-sample.png",
+      "resize-17903317741386442388InvestorSummary.png",
+      "resize-17903714011482938963om1page.png"
+    ]
+  },
+  {
+    cat:"Valuation & DCF",
+    title:"DCF, IRR, Assumptions & Sensitivity",
+    desc:"Valuation assumptions, rental and operating assumptions, DCF/IRR modeling, and sensitivity outputs.",
+    cover:"assumtions_valuation.png",
+    url:LIVE_URL,
+    imgs:[
+      "assumtions_valuation.png",
+      "assumptions-3stat.png",
+      "operating-assumptions.png",
+      "rental-assumptions.png",
+      "dcf-irr-rental.png",
+      "dcf-sensitivity-x.png",
+      "resize-17903730741338067630assumtionsvaluation.png",
+      "resize-1790373126727090719dcfirrrental.png",
+      "resize-1790373182952655746dcfsensitivityx.png"
+    ]
+  },
+  {
+    cat:"Acquisition & Assets",
+    title:"Acquisition Underwriting & Asset Views",
+    desc:"Acquisition analysis, property views, and deal review screenshots.",
+    cover:"acquisition.png",
+    url:LIVE_URL,
+    imgs:[
+      "acquisition.png",
+      "acquisition2.png",
+      "building1.png",
+      "building2.png",
+      "Screenshot 2026-09-26 003804.png",
       "resize-17903349311975589524Screenshot20260925143347.png",
       "resize-1790334945337256078Screenshot20260925143422.png",
       "resize-17903349591405508612Screenshot20260925143454.png",
@@ -629,8 +647,21 @@ const PROJECTS=[
       "resize-17903350091037598149Screenshot20260925151239.png",
       "resize-17903350202015027334Screenshot20260925151255.png",
       "resize-17903687661840462243Screenshot20260926003804.png",
-      "resize-17903688351408048904Screenshot20260926004017.png",
-      "IMG_20220915_1704295.jpg"
+      "resize-17903688351408048904Screenshot20260926004017.png"
+    ]
+  },
+  {
+    cat:"Financial & Data Charts",
+    title:"Ratios, Regression & Forecasting Charts",
+    desc:"Liquidity ratios, comparative ratio charts, regression modeling, and stress regression forecasts.",
+    cover:"ratios_graph.png",
+    url:LIVE_URL,
+    imgs:[
+      "ratios_graph.png",
+      "liquidraatios.png",
+      "ratios_pfizer.png",
+      "regression.png",
+      "stress_regression_forecast.png"
     ]
   }
 ];
@@ -655,16 +686,16 @@ function renderGrid(){
     return `
     <button class="pcard" data-i="${idx}">
       <div class="pthumb">
-        <img src="${p.cover}" alt="${p.title}" loading="lazy" onerror="this.style.opacity=0">
-        <span class="pbadge">${p.video ? '🎬 Video + ' : ''}${p.imgs.length} Views</span>
+        <img src="${p.cover}" alt="${p.title}" loading="lazy">
+        <span class="pbadge">${p.imgs.length} Files</span>
       </div>
       <div class="pbody">
         <span class="pcat">${p.cat}</span>
         <h3>${p.title}</h3>
         <p>${p.desc}</p>
         <div class="pmeta">
-          <span>${p.imgs.length} images</span>
-          <span class="plink-note">Inspect sample →</span>
+          <span>Cover: ${p.cover}</span>
+          <span class="plink-note">View all →</span>
         </div>
       </div>
     </button>`;
@@ -678,9 +709,6 @@ renderGrid();
 const ov=document.getElementById('ov'),lb=document.getElementById('lb');
 function openProj(i){
   const p=PROJECTS[i];
-  document.getElementById('vh').innerHTML=p.video
-    ? `<video src="${p.video}" controls playsinline preload="metadata" poster="${p.cover}"></video>`
-    : '';
   document.getElementById('mh').innerHTML=`
     <div class="mh-top">
       <div>
@@ -691,8 +719,13 @@ function openProj(i){
       <a class="ext-link" href="${p.url}" target="_blank" rel="noopener">Open Live Portfolio ↗</a>
     </div>`;
   document.getElementById('shots').innerHTML=`
-    <h4>Model Schedules &amp; Deck Views (Click to enlarge)</h4>
-    <div class="sg">${p.imgs.map(s=>`<img src="${s}" alt="${p.title}" loading="lazy" onerror="this.style.opacity=0">`).join('')}</div>`;
+    <h4>Project Images (${p.imgs.length} files — click to enlarge)</h4>
+    <div class="sg">${p.imgs.map(s=>`
+      <div class="shot-item">
+        <img src="${s}" alt="${s}" loading="lazy">
+        <span class="shot-name">${s}</span>
+      </div>
+    `).join('')}</div>`;
   $$('#shots .sg img').forEach(im=>im.onclick=()=>{
     document.getElementById('lbimg').src=im.src;
     lb.classList.add('on');
@@ -704,8 +737,6 @@ function openProj(i){
 function closeOv(){
   ov.classList.remove('on');
   document.body.style.overflow='';
-  const v=ov.querySelector('video');
-  if(v)v.pause();
 }
 
 document.getElementById('ovx').onclick=closeOv;
