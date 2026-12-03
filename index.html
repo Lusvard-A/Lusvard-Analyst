@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lusvard Arakelyan — Financial, Real Estate &amp; Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f9fb;
+  --bg2:#eef1f6;
+  --card:#ffffff;
+  --line:#dde2eb;
+  --line-strong:#c4cddb;
+  --fg:#0f172a;
+  --mut:#475569;
+  --acc:#0f3d5e;
+  --acc-soft:#e6eff6;
+  --teal:#0d6e6e;
+  --teal-soft:#e5f3f3;
+  --r:16px;
+  --tr:all .3s cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;font:15.5px/1.65 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:var(--acc);text-decoration:none}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+.wrap{max-width:1180px;margin:auto;padding:0 1.5rem}
+section{padding:5.5rem 0}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:40;background:rgba(248,249,251,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:'Instrument Serif',serif;font-size:1.6rem;color:var(--fg);letter-spacing:-.01em}
+.logo em{color:var(--acc);font-style:italic}
+.nl{display:flex;gap:2rem}
+.nl a{color:var(--mut);font-size:.88rem;font-weight:600;transition:var(--tr)}
+.nl a:hover{color:var(--acc)}
+.cta{background:var(--acc);color:#fff;border-radius:10px;padding:.6rem 1.3rem;font-weight:600;font-size:.88rem;transition:var(--tr)}
+.cta:hover{background:#0a2c44;transform:translateY(-1px)}
+@media(max-width:780px){.nl{display:none}}
+
+/* HERO */
+.hero{padding:4.8rem 0 5rem;background:linear-gradient(180deg,#ffffff 0%,var(--bg) 100%);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.22fr .78fr;gap:3.5rem;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:.55rem;background:var(--acc-soft);border:1px solid #cbdbe8;border-radius:99px;padding:.38rem 1rem;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:1.4rem}
+.kicker .dot{width:8px;height:8px;border-radius:50%;background:#16a34a}
+.hero h1{font-size:clamp(2.8rem,5.4vw,4.6rem);letter-spacing:-.02em;margin-bottom:1.2rem;color:var(--fg)}
+.hero h1 span{color:var(--acc);font-style:italic}
+.hero-lead{max-width:56ch;color:var(--mut);font-size:1.05rem;line-height:1.72;margin:0 0 2rem}
+.hero-lead strong{color:var(--fg);font-weight:600}
+.row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:.85rem 1.6rem;font-weight:600;cursor:pointer;transition:var(--tr);font-size:.92rem}
+.btn:hover{background:#0a2c44;transform:translateY(-2px);box-shadow:0 10px 22px rgba(15,61,94,.16)}
+.btn.ghost{background:var(--card);color:var(--fg);border:1px solid var(--line-strong)}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
+
+/* KEY HIGHLIGHTS BAR */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.8rem;padding-top:2rem;border-top:1px solid var(--line)}
+.metric b{display:block;font-family:'Instrument Serif',serif;font-size:1.75rem;color:var(--acc);line-height:1.1;margin-bottom:.2rem}
+.metric span{font-size:.82rem;color:var(--mut);line-height:1.4;display:block}
+@media(max-width:600px){.metrics{grid-template-columns:1fr;gap:1rem}}
+
+/* PORTRAIT CARD */
+.portrait-wrap{position:relative;max-width:390px;margin:auto;background:var(--card);padding:14px;border-radius:22px;border:1px solid var(--line);box-shadow:0 22px 48px rgba(15,23,42,.08)}
+.portrait-inner{border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--bg2)}
+.portrait-inner img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.portrait-caption{margin-top:.85rem;padding:.4rem .3rem .1rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.portrait-caption div b{display:block;font-size:.95rem;color:var(--fg)}
+.portrait-caption div span{font-size:.8rem;color:var(--mut)}
+.portrait-caption .loc{background:var(--bg2);color:var(--mut);padding:.3rem .7rem;border-radius:8px;font-size:.76rem;font-weight:600;white-space:nowrap}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:2.8rem}}
+
+/* SECTION HEADERS */
+.sec-head{margin-bottom:2.6rem}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:.45rem;display:block}
+h2.sec{font-size:clamp(2.1rem,4.2vw,3.1rem);margin-bottom:.5rem}
+.sub{color:var(--mut);max-width:60ch;margin:0;font-size:1rem}
+
+/* EXPERIENCE TIMELINE */
+.exp-list{display:flex;flex-direction:column;gap:1.3rem}
+.exp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.9rem 2.1rem;transition:var(--tr)}
+.exp-card:hover{border-color:var(--line-strong);box-shadow:0 12px 30px rgba(15,23,42,.05)}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.8rem;margin-bottom:1rem;padding-bottom:.9rem;border-bottom:1px solid var(--line)}
+.exp-role h3{font-size:1.65rem;color:var(--fg);margin-bottom:.2rem}
+.exp-org{font-size:.92rem;font-weight:600;color:var(--acc)}
+.exp-meta{text-align:right}
+.exp-date{display:inline-block;background:var(--bg2);color:var(--fg);font-size:.8rem;font-weight:600;padding:.3rem .75rem;border-radius:8px}
+.exp-loc{display:block;font-size:.78rem;color:var(--mut);margin-top:.25rem}
+@media(max-width:640px){.exp-meta{text-align:left}}
+.exp-bullets{margin:0;padding-left:1.2rem;color:var(--mut);display:grid;gap:.45rem;font-size:.93rem}
+.exp-bullets li::marker{color:var(--acc)}
+
+/* SKILLS MATRIX WITH HONEST PROFICIENCY TIERS */
+#skills{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.leg-pill{display:inline-flex;align-items:center;gap:.45rem;background:var(--card);border:1px solid var(--line);padding:.4rem .9rem;border-radius:99px;font-size:.8rem;font-weight:600;color:var(--fg)}
+.dot-core{width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.dot-med{width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.dot-beg{width:9px;height:9px;border-radius:50%;background:#d97706}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1.2rem}
+.sk-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.7rem;display:flex;flex-direction:column}
+.sk-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.9rem}
+.sk-head h3{font-size:1.45rem}
+.lvl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:.28rem .65rem;border-radius:6px;white-space:nowrap}
+.lvl.core{background:var(--acc-soft);color:var(--acc)}
+.lvl.med{background:var(--teal-soft);color:var(--teal)}
+.lvl.beg{background:#fef3c7;color:#b45309}
+.sk-note{font-size:.84rem;color:var(--mut);margin:0 0 1rem;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:auto}
+.tag{background:var(--bg);border:1px solid var(--line);color:var(--fg);font-size:.8rem;font-weight:500;padding:.32rem .7rem;border-radius:8px}
+
+/* EDUCATION & CERTIFICATIONS */
+.edu-cert-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:1.5rem;align-items:start}
+@media(max-width:860px){.edu-cert-grid{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.8rem}
+.box h3{font-size:1.6rem;margin-bottom:1.1rem;padding-bottom:.7rem;border-bottom:1px solid var(--line)}
+.edu-item{margin-bottom:1.2rem}
+.edu-item:last-child{margin-bottom:0}
+.edu-item b{display:block;font-size:.98rem;color:var(--fg)}
+.edu-item span{display:block;font-size:.88rem;color:var(--acc);font-weight:600}
+.edu-item small{display:block;font-size:.8rem;color:var(--mut);margin-top:.15rem}
+
+.lang-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.lang-chip{background:var(--bg2);padding:.4rem .85rem;border-radius:8px;font-size:.83rem;font-weight:600;color:var(--fg)}
+.lang-chip em{font-style:normal;color:var(--mut);font-weight:500}
+
+.cert-list{list-style:none;padding:0;margin:0;display:grid;gap:.75rem}
+.cert-list li{display:flex;align-items:flex-start;gap:.65rem;font-size:.9rem;color:var(--fg)}
+.cert-list li::before{content:"✓";color:var(--acc);font-weight:700;flex:none}
+.cert-list li span{color:var(--mut);font-size:.84rem;display:block}
+
+/* FOOTER / CONNECT */
+footer{background:#0f172a;color:#f1f5f9;padding:5rem 0 2.2rem}
+.fgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:start}
+@media(max-width:820px){.fgrid{grid-template-columns:1fr}}
+.fleft h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:.9rem;color:#fff}
+.fleft p{color:#94a3b8;max-width:48ch;margin-bottom:1.8rem;font-size:1rem}
+.fright{display:flex;flex-direction:column;gap:.8rem}
+.frow{display:flex;align-items:center;gap:.95rem;color:#fff;font-weight:600;font-size:.94rem;padding:.65rem .85rem;border-radius:14px;border:1px solid #1e293b;background:#162033;transition:var(--tr)}
+.frow:hover{border-color:#60a5fa;transform:translateX(4px)}
+.frow .ic{width:42px;height:42px;border-radius:10px;background:#1e293b;display:grid;place-items:center;flex:none;color:#60a5fa}
+.frow small{display:block;color:#94a3b8;font-weight:400;font-size:.78rem}
+.fbot{max-width:1180px;margin:3.5rem auto 0;padding-top:1.4rem;border-top:1px solid #1e293b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;color:#64748b;font-size:.83rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Lusvard <em>Arakelyan</em></a>
+    <div class="nl">
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills &amp; Tools</a>
+      <a href="#education">Education &amp; Certs</a>
+      <a href="#contact">Connect</a>
+    </div>
+    <a class="cta" href="#contact">Connect</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker"><span class="dot"></span> Open to Financial, Real Estate &amp; Business Analyst Roles</div>
+      <h1>Hey, I’m Lusvard —<br><span>Financial &amp; Data Analyst.</span></h1>
+      <p class="hero-lead">
+        Economics graduate (M.S. coursework, American University of Armenia) with hands-on experience in <strong>financial modeling, commercial real estate underwriting, financial statement validation, and market monitoring</strong>. I turn complex financial and operational data into clear models, investment memos, and decision-ready reports.
+      </p>
+      <div class="row">
+        <a class="btn" href="#experience">View Experience</a>
+        <a class="btn ghost" href="#skills">Skills &amp; Proficiency</a>
+        <a class="btn ghost" href="#contact">Connect</a>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <b>Financial Modeling</b>
+          <span>DCF, IRR, NPV, WACC, FCFF/FCFE, Sensitivity &amp; Pro Formas</span>
+        </div>
+        <div class="metric">
+          <b>Real Estate &amp; Markets</b>
+          <span>Multifamily/Commercial Underwriting, CoStar, FX/Liquidity Monitoring</span>
+        </div>
+        <div class="metric">
+          <b>BI &amp; Data Analytics</b>
+          <span>Intermediate Excel &amp; Power BI; Foundational Python &amp; SQL</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="portrait-wrap">
+        <div class="portrait-inner">
+          <img src="5444cfaa-a8fe-4929-b79b-fea03690e0d2.jpg" alt="Lusvard Arakelyan">
+        </div>
+        <div class="portrait-caption">
+          <div>
+            <b>Lusvard Arakelyan</b>
+            <span>Financial · Real Estate · Data Analyst</span>
+          </div>
+          <span class="loc">Yerevan · Remote</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Track Record</span>
+      <h2 class="sec">Professional Experience</h2>
+      <p class="sub">Experience spanning independent financial consulting, commercial real estate underwriting, AI financial data validation, and live market surveillance.</p>
+    </div>
+
+    <div class="exp-list">
+      <article class="exp-card">
+        <div class="exp-top">
+          <div class="exp-role">
+            <h3>Independent Financial Consultant</h3>
+            <div class="exp-org">Self-Employed (Upwork)</div>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-date">Nov 2025 – Present</span>
+            <span class="exp-loc">Remote</span>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Built financial models and forecasts for clients to support capital-raising, lending, and investment decisions.</li>
+          <li>Prepared financing packages, investor materials, and presentations tailored to lender and investor requirements.</li>
+          <li>Developed standardized financial modeling and reporting templates to improve deal-evaluation efficiency for clients.</li>
+          <li>Conducted financial and market research to inform client business cases and investment decisions.</li>
+          <li>Supported budgeting and financial forecasting across multiple industries and deal types.</li>
+          <li>Performed ratio, variance, and sensitivity analysis to assess financial performance and risk across engagements.</li>
+        </ul>
+      </article>
+
+      <article class="exp-card">
+        <div class="exp-top">
+          <div class="exp-role">
+            <h3>Real Estate Commercial Analyst</h3>
+            <div class="exp-org">Self-Employed (Upwork)</div>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-date">Oct 2024 – Present</span>
+            <span class="exp-loc">Remote</span>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Underwrote value-add multifamily acquisitions, evaluating purchase price feasibility, renovation budgets, and projected exit returns.</li>
+          <li>Built acquisition, development, and refinancing models to support real estate investment decisions.</li>
+          <li>Conducted comparable sales and rent analysis to support valuation and market positioning of multifamily assets.</li>
+          <li>Prepared offering memoranda and investor/lender presentations supported by current market research using CoStar and PowerPoint.</li>
+          <li>Conducted due diligence and NOI-based hold/sell analysis to assess asset performance and investment viability.</li>
+          <li>Developed pro formas and cash flow models for retail, office, and multifamily assets to support investment and lending readiness.</li>
+        </ul>
+      </article>
+
+      <article class="exp-card">
+        <div class="exp-top">
+          <div class="exp-role">
+            <h3>Financial Analyst</h3>
+            <div class="exp-org">Cognaize Engineering LLC</div>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-date">Dec 2022 – Apr 2024</span>
+            <span class="exp-loc">Hybrid</span>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Maintained data integrity across reviewed financial statements by cross-checking figures against notes and audit marks to catch discrepancies before sign-off.</li>
+          <li>Improved the reliability of the company's AI-driven financial data extraction tool by validating its output against source documents and flagging missing or incorrect fields.</li>
+        </ul>
+      </article>
+
+      <article class="exp-card">
+        <div class="exp-top">
+          <div class="exp-role">
+            <h3>Financial Markets Monitoring Specialist</h3>
+            <div class="exp-org">Exinity Group (FXTM)</div>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-date">Sep 2020 – Aug 2022</span>
+            <span class="exp-loc">Yerevan</span>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Reduced operational risk from new product launches by testing trading products for errors prior to release.</li>
+          <li>Maintained pricing integrity during volatile market conditions by monitoring trading activity and comparing prices against liquidity providers in real time.</li>
+          <li>Provided clear explanations of market movements by investigating news and macroeconomic events behind significant price shifts.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Capabilities &amp; Transparency</span>
+      <h2 class="sec">Skills &amp; Tool Proficiency</h2>
+      <p class="sub">An accurate overview of my analytical toolkit—distinguishing core financial expertise from intermediate BI/office tools and foundational programming skills.</p>
+    </div>
+
+    <div class="legend">
+      <span class="leg-pill"><i class="dot-core"></i> Core Practice (Applied in Client &amp; Corporate Roles)</span>
+      <span class="leg-pill"><i class="dot-med"></i> Intermediate / Working Proficiency</span>
+      <span class="leg-pill"><i class="dot-beg"></i> Foundational / Beginner (Coursework &amp; Case Studies)</span>
+    </div>
+
+    <div class="skills-grid">
+      <div class="sk-card">
+        <div class="sk-head">
+          <h3>Financial Analysis &amp; Modeling</h3>
+          <span class="lvl core">Core Strength</span>
+        </div>
+        <p class="sk-note">Built and audited models for valuation, budgeting, corporate finance, and capital-raising engagements.</p>
+        <div class="tags">
+          <span class="tag">DCF</span>
+          <span class="tag">IRR &amp; NPV</span>
+          <span class="tag">WACC &amp; CAPM</span>
+          <span class="tag">FCFF / FCFE</span>
+          <span class="tag">Cash Flow Modeling</span>
+          <span class="tag">Sensitivity &amp; Scenario Analysis</span>
+          <span class="tag">Capital Budgeting</span>
+          <span class="tag">Ratio &amp; Variance Analysis</span>
+          <span class="tag">Budgeting &amp; Forecasting</span>
+        </div>
+      </div>
+
+      <div class="sk-card">
+        <div class="sk-head">
+          <h3>Real Estate Underwriting</h3>
+          <span class="lvl core">Core Strength</span>
+        </div>
+        <p class="sk-note">Commercial and multifamily deal underwriting, valuation comps, and lender/investor packages.</p>
+        <div class="tags">
+          <span class="tag">Acquisition &amp; Refinancing Models</span>
+          <span class="tag">NOI &amp; Hold/Sell Analysis</span>
+          <span class="tag">Value-Add Strategy</span>
+          <span class="tag">Pro Formas</span>
+          <span class="tag">Comparable Sales &amp; Rent Analysis</span>
+          <span class="tag">Offering Memoranda</span>
+          <span class="tag">CoStar</span>
+          <span class="tag">Argus (Working)</span>
+        </div>
+      </div>
+
+      <div class="sk-card">
+        <div class="sk-head">
+          <h3>Spreadsheets, BI &amp; Reporting</h3>
+          <span class="lvl med">Intermediate</span>
+        </div>
+        <p class="sk-note">Daily reporting, dynamic financial models, KPI dashboards, and executive presentations.</p>
+        <div class="tags">
+          <span class="tag">Excel (INDEX-MATCH, SUMIFS, Dynamic Arrays)</span>
+          <span class="tag">Power BI &amp; Financial Dashboards</span>
+          <span class="tag">PowerPoint Deal Decks</span>
+          <span class="tag">KPI Tracking</span>
+          <span class="tag">Investor &amp; Lender Reporting</span>
+        </div>
+      </div>
+
+      <div class="sk-card">
+        <div class="sk-head">
+          <h3>Business &amp; Market Analytics</h3>
+          <span class="lvl med">Intermediate</span>
+        </div>
+        <p class="sk-note">Applied quantitative methods, customer/market analytics, and live trading environment tools.</p>
+        <div class="tags">
+          <span class="tag">Segmentation &amp; Targeting</span>
+          <span class="tag">Perceptual Mapping</span>
+          <span class="tag">Pricing Trend Analysis</span>
+          <span class="tag">Churn (Survival) Analysis</span>
+          <span class="tag">Classification &amp; Regression Trees</span>
+          <span class="tag">Clustering, Bagging &amp; Boosting</span>
+          <span class="tag">MetaTrader 4/5</span>
+          <span class="tag">Jira, Slack &amp; Teams</span>
+        </div>
+      </div>
+
+      <div class="sk-card">
+        <div class="sk-head">
+          <h3>Python &amp; SQL</h3>
+          <span class="lvl beg">Beginner · Coursework &amp; Case Studies</span>
+        </div>
+        <p class="sk-note">Completed structured DataCamp tracks and hands-on financial/data analysis case studies; comfortable reading queries, cleaning datasets, and running exploratory analysis.</p>
+        <div class="tags">
+          <span class="tag">SQL (Queries, Joins, Aggregations)</span>
+          <span class="tag">Python (pandas, NumPy)</span>
+          <span class="tag">matplotlib &amp; seaborn</span>
+          <span class="tag">Financial Statement Analysis in Python</span>
+          <span class="tag">Forecasting Case Studies</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Academic Background</span>
+      <h2 class="sec">Education, Certifications &amp; Languages</h2>
+    </div>
+
+    <div class="edu-cert-grid">
+      <div class="box">
+        <h3>Education &amp; Languages</h3>
+        <div class="edu-item">
+          <b>Master of Science in Economics</b>
+          <span>American University of Armenia</span>
+          <small>2023 – 2024 (Coursework Completed)</small>
+        </div>
+        <div class="edu-item">
+          <b>Bachelor's Degree in Economics</b>
+          <span>Yerevan State University</span>
+          <small>2014 – 2018</small>
+        </div>
+
+        <div class="lang-row">
+          <span class="lang-chip">Armenian <em>· Native</em></span>
+          <span class="lang-chip">English <em>· Advanced</em></span>
+          <span class="lang-chip">Russian <em>· Intermediate</em></span>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Certifications &amp; Completed Paths</h3>
+        <ul class="cert-list">
+          <li><div><b>ACRE</b><span>Real Estate Financial Modeling Accelerator</span></div></li>
+          <li><div><b>Corporate Finance Institute (CFI) / LinkedIn</b><span>Corporate Finance Foundations; Financial Analysis and Modeling</span></div></li>
+          <li><div><b>LinkedIn Learning</b><span>Data Analyst Career Path</span></div></li>
+          <li><div><b>DataCamp — Python for Finance</b><span>Analyzing Financial Statements in Python; Financial Forecasting in Python</span></div></li>
+          <li><div><b>DataCamp — SQL &amp; Power BI</b><span>SQL for Business Analysts; Introduction to SQL; Power BI Fundamentals; Financial Reporting in Power BI</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap fgrid">
+    <div class="fleft">
+      <h2>Connect with me.</h2>
+      <p>Looking for a Financial Analyst, Commercial Real Estate Analyst, or Business/Data Analyst? Feel free to reach out for full-time opportunities, contract modeling, or case study discussions.</p>
+      <div class="row">
+        <a class="btn" href="mailto:arakelyanlusvard@gmail.com?subject=Analyst%20Role%20Opportunity">Email arakelyanlusvard@gmail.com</a>
+      </div>
+    </div>
+    <div class="fright">
+      <a class="frow" href="mailto:arakelyanlusvard@gmail.com">
+        <span class="ic">✉️</span>
+        <span>arakelyanlusvard@gmail.com<small>Email — primary contact for roles &amp; interviews</small></span>
+      </a>
+      <a class="frow" href="https://t.me/Lusvard_Arakelyan" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.74 3.98-1.73 6.64-2.87 7.97-3.43 3.8-1.58 4.59-1.85 5.1-1.86.11 0 .37.03.53.17.14.12.18.28.2.45-.01.06.01.24 0 .38z"/>
+          </svg>
+        </span>
+        <span>@Lusvard_Arakelyan<small>Telegram — quick direct messages</small></span>
+      </a>
+      <a class="frow" href="https://www.linkedin.com/in/lusvard/" target="_blank" rel="noopener">
+        <span class="ic">in</span>
+        <span>LinkedIn<small>linkedin.com/in/lusvard</small></span>
+      </a>
+      <a class="frow" href="https://www.upwork.com/freelancers/~01661c751ca5ed8c4e" target="_blank" rel="noopener">
+        <span class="ic">U</span>
+        <span>Upwork<small>Client consulting &amp; underwriting profile</small></span>
+      </a>
+      <a class="frow" href="https://github.com/Lusvard-A" target="_blank" rel="noopener">
+        <span class="ic">⌥</span>
+        <span>GitHub<small>github.com/Lusvard-A</small></span>
+      </a>
+    </div>
+  </div>
+  <div class="wrap fbot">
+    <span>© 2026 Lusvard Arakelyan</span>
+    <span>Financial, Real Estate &amp; Business Analyst · Yerevan, Armenia</span>
+  </div>
+</footer>
+
+</body>
+</html>
